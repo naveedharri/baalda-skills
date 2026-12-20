@@ -1,7 +1,7 @@
 {
   "name": "baalda",
   "displayName": "Baalda",
-  "description": "Turn a Baalda vault into an AI-run second brain, with Baalda's own connector: /setup builds and personalizes it, /optimizer audits it against 10 frameworks, /operator schedules an agent that keeps it current, /baalda-guide answers Baalda questions.",
+  "description": "Turn a Baalda vault into an AI-run second brain, with Baalda's own connector: /second-brain builds and personalizes it as a Personal or Team Second Brain, /optimizer audits it against 10 frameworks, /operator schedules an agent that keeps it current, /baalda-guide answers Baalda questions.",
   "version": "2.2.0",
   "author": {
     "name": "naveedharri",

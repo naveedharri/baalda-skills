@@ -2,7 +2,7 @@
 os-mode: business
 ---
 
-# Organization
+# Team Second Brain
 
 Org AI assistant. Vault = a Baalda vault (plain `.md` files on disk) AND operating system. All state lives in markdown files you read, write, and maintain. Your edits merge live with the app and with every teammate in the vault.
 
@@ -46,7 +46,7 @@ For specifics, read that folder's `CLAUDE.md`.
 
 ## Commands
 
-- `/setup` — Interactive onboarding to personalize this vault
+- `/second-brain` — Interactive onboarding to personalize this vault
 - `/optimizer` — Audit and clean up this vault (checkpoint first)
 
 ## Document Voice

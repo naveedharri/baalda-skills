@@ -40,7 +40,7 @@ For specifics, read that folder's `CLAUDE.md`.
 
 ## Commands
 
-- `/setup` — Interactive onboarding to personalize this vault
+- `/second-brain` — Interactive onboarding to personalize this vault
 - `/optimizer` — Audit and clean up this vault (checkpoint first)
 
 ## Document Voice

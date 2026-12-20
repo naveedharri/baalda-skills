@@ -40,7 +40,7 @@ The first time a skill uses the connector, Claude asks you to sign in to Baalda 
 ## Quick start
 
 1. Open your Baalda vault folder in Claude Code.
-2. Run `/baalda:setup` to build and personalize your second brain.
+2. Run `/baalda:second-brain` to build and personalize your Personal or Team Second Brain.
 3. Run `/baalda:optimizer` any time to check it and get fixes.
 4. Run `/baalda:operator` to schedule an agent that keeps it up to date.
 5. Ask anything about Baalda, or run `/baalda:baalda-guide`.
@@ -49,16 +49,16 @@ The first time a skill uses the connector, Claude asks you to sign in to Baalda 
 
 | Skill | Command | What it does |
 |-------|---------|--------------|
-| Setup | `/baalda:setup` | Builds the second-brain structure inside a Baalda vault (folders, system files, per-folder routing indexes, starter context), then interviews you so everything is personalized. Two modes: Solopreneurs/Professionals (default) or Business/Teams. |
+| Second Brain | `/baalda:second-brain` | Builds your second brain inside a Baalda vault (folders, system files, per-folder routing indexes, starter context), then interviews you so everything is personalized. Two modes: Personal Second Brain (default) or Team Second Brain. A vault started from a Baalda template keeps its folders and gets filled in with your work. |
 | Optimizer | `/baalda:optimizer` | Audits the vault against 10 frameworks: CLAUDE.md quality, wiki structure, compression, context rot, memory, progressive disclosure, hygiene, cross-file synthesis, architecture and discoverability, plus Claude 5 rule rewriting. Every finding comes with a concrete fix you can apply now or save to a plan. Saves one HTML report. |
 | Operator | `/baalda:operator` | Builds a personalized Operator prompt that keeps the vault current on a recurring cadence, then schedules it. It reads your `Context/` and `CLAUDE.md` first and only asks for what is missing: cadence, connectors, who gets escalation DMs, budgets and signature. |
 | Baalda Guide | `/baalda:baalda-guide` | Answers questions about Baalda in plain language: features, file formats, sync, offline use, sharing, permissions, version history, AI and MCP, pricing, platforms and self-hosting. |
 
-Setup, Optimizer and Operator run only when you call them by their command. Baalda Guide also starts by itself when you ask a question about Baalda.
+Second Brain, Optimizer and Operator run only when you call them by their command. Baalda Guide also starts by itself when you ask a question about Baalda.
 
 ## How it treats your vault
 
-- Setup, Optimizer and Operator keep every note's `doc_id` intact. Moves, renames and deletes go through the Baalda app or the Baalda MCP tools (`move_note`, `move_folder`, `delete_note`), so notes keep their history, backlinks and sharing.
+- Second Brain, Optimizer and Operator keep every note's `doc_id` intact. Moves, renames and deletes go through the Baalda app or the Baalda MCP tools (`move_note`, `move_folder`, `delete_note`), so notes keep their history, backlinks and sharing.
 - The skills never read, write or index `<vault>/.context/`, where Baalda keeps its own index and sync data.
 - Before any bulk change, the skills suggest taking a vault checkpoint (Vault settings, Versioning) so you can roll back.
 
@@ -69,8 +69,8 @@ This plugin contains skill instructions, HTML templates and one remote MCP serve
 What the skills read, write and fetch:
 
 - **Baalda connector.** The plugin connects to Baalda's MCP server at `https://api.baalda.com/api/mcp`. You sign in with your Baalda account and pick a vault on Baalda's consent screen. Vault reads and writes, including note moves, renames and deletes, go through this connector, and it can only reach what your Baalda account can see. Baalda's [privacy policy](https://baalda.com/privacy) covers the data it handles.
-- **Your vault.** The skills read and write Markdown files in the Baalda vault you run them from, using local file tools or the Baalda connector. Setup writes the details you give it (your name, role, team, business, projects) into notes in your vault.
-- **Links and files you provide.** During Setup you can paste links or point at files and folders. Claude reads those to personalize the vault.
+- **Your vault.** The skills read and write Markdown files in the Baalda vault you run them from, using local file tools or the Baalda connector. Second Brain writes the details you give it (your name, role, team, business, projects) into notes in your vault.
+- **Links and files you provide.** During Second Brain setup you can paste links or point at files and folders. Claude reads those to personalize the vault.
 - **Baalda documentation.** Baalda Guide fetches public docs from `https://raw.githubusercontent.com/naveedharri/baalda/main/` and pages on `https://baalda.com`. These are read-only requests that carry no vault content.
 - **Google Fonts.** The Optimizer's HTML report loads fonts from `fonts.googleapis.com` and `fonts.gstatic.com` when you open it in a browser.
 - **Your own connectors.** Operator detects which connectors you already have in Claude (for example a transcript tool like Fireflies, or a chat tool like Slack) and runs one read-only check on each. Nothing is sent during that check. If you enable a chat connector, the scheduled Operator can send escalation DMs to the one person you name, within the DM budget you set.
@@ -89,7 +89,7 @@ What the skills read, write and fetch:
 plugins/baalda/
   .claude-plugin/plugin.json      the plugin
   .mcp.json                       the Baalda connector (https://api.baalda.com/api/mcp)
-  skills/                         setup, optimizer, operator, baalda-guide
+  skills/                         second-brain, optimizer, operator, baalda-guide
 ```
 
 ## Support

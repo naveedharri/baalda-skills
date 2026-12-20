@@ -1,12 +1,12 @@
 ---
-name: setup
-description: Bootstrap a second-brain structure inside a Baalda vault and run personalized onboarding. Creates all directories, system files, per-folder routing indexes and starter context, then interviews the user to personalize everything. Two modes — Solopreneurs/Professionals (default), Business/Teams. Use when the user says "set up my Baalda vault", "set up my second brain", "bootstrap", "initialize", "onboarding", or runs /setup.
+name: second-brain
+description: Bootstrap a second-brain structure inside a Baalda vault and run personalized onboarding. Creates all directories, system files, per-folder routing indexes and starter context, then interviews the user to personalize everything. Two modes — Personal Second Brain (default), Team Second Brain. Use when the user says "set up my Baalda vault", "set up my second brain", "bootstrap", "initialize", "onboarding", or runs /second-brain.
 disable-model-invocation: true
 ---
 
-# Baalda Setup + Onboarding
+# Baalda Second Brain: Setup + Onboarding
 
-USE WHEN the user runs `/setup` or asks to set up their Baalda vault, bootstrap the second brain, initialize the system, or turn a folder of notes into an AI-operated OS.
+USE WHEN the user runs `/second-brain` or asks to set up their Baalda vault, bootstrap the second brain, initialize the system, or turn a folder of notes into an AI-run second brain.
 
 Baalda notes are plain `.md` files on disk, so everything this skill builds is just files and
 folders — no plugins to install, no import step. The moment you write them, the app indexes them,
@@ -42,6 +42,8 @@ This is a three-phase process:
 - **Phase A**: Bootstrap — Create the directory structure and system files for the selected mode
 - **Phase B**: Onboarding — Interview the user and personalize everything
 
+A vault that starts from a Baalda template takes a shorter path instead: see **Personalize a Baalda template** below. The Pre-flight Check tells you which path to take.
+
 ## Pre-flight Check
 
 First confirm **where** you are. Print the current directory and check for `.context/`:
@@ -55,6 +57,11 @@ pwd && ls -a | grep -E '^\.context$' || echo "no .context/ — not yet opened in
   anyway, and at the end tell the user to open this exact folder in Baalda (**Open vault**), which
   creates `.context/` and indexes everything you just wrote. Do not create `.context/` yourself.
 
+If it already has a root AGENTS.md, read it first. When its properties include
+template: <id>, or the user's message says the vault "starts from" a template,
+follow **Personalize a Baalda template** below instead of the interview. Otherwise
+continue with the check below.
+
 Then check if `claude.md` or `CLAUDE.md` exists **only** in the current working directory (do NOT search subdirectories or parent directories — check only the exact CWD path).
 
 - **If it exists**: The vault is already set up. Ask the user:
@@ -66,25 +73,67 @@ Then check if `claude.md` or `CLAUDE.md` exists **only** in the current working 
 
 ---
 
+## Personalize a Baalda template
+
+The user picked a template in the Baalda app (for example "Marketing team"), so
+the vault already has its folders, an AGENTS.md in each, a starting note or
+template note per folder, one filled example note, a Welcome.md and a root
+AGENTS.md whose properties name the template (template: <id>). The user's
+message names it too. Your job is to make it theirs, not to design a new vault.
+
+- **Keep the structure.** Don't rebuild, move or rename the template's folders.
+  If a folder doesn't fit, say so and suggest the change; the user renames or
+  removes it in the Baalda app.
+- **Ask one short round**, in one message, and say they can skip anything:
+  who they are and their role; alone or a team (if a team, who is on it and
+  what each person owns); what they work on right now (clients, products,
+  campaigns, projects, whatever the template is about); how they want to
+  sound, with a writing sample if they have one; the 1 to 3 things that matter
+  most this year; the tools they use. Ask a follow-up only when something
+  important is unclear.
+- **Fill it in from the answers:** write their real clients, projects or
+  campaigns as notes in the template's folders, using its template notes as the
+  shape; fill tables left empty (for example "Who is who" in a handbook); add a
+  folder per person for a team; seed the decision log with today's setup.
+- **The example notes are there to show the shape.** Replace each with a real
+  one when you have the facts, or leave it for the user to delete; never
+  delete it yourself.
+- **Leave the template notes** (the ones named "… template") as they are: the
+  team copies them to start new notes.
+- **Update the routing tables:** a row in the root AGENTS.md and in the
+  folder's AGENTS.md for anything you add. Keep template: <id> in the root
+  properties.
+- Everything in **CRITICAL: real personalization, not template scaffolds**
+  (under Phase B Build) applies: real notes in their words, no placeholders,
+  one home per fact. Keep Welcome.md; update its first steps if they no longer
+  fit.
+
+Skip Phase 0, Phase A and Phase B; then report as in **Build Step 6: Confirm
+Completion**.
+
+---
+
 ## Phase 0: Mode Selection
 
 Ask the user to pick a mode using AskUserQuestion with these exact `label` and `description` values:
 
 - Question: `What type of vault do you want?`
-- Option 1 label: `Solopreneurs/Professionals` — description: `Blends work and personal. Best for solo founders, freelancers, consultants.`
-- Option 2 label: `Business/Teams` — description: `Org structure with departments, processes, stakeholders. Best for teams and companies.`
+- Option 1 label: `Personal Second Brain` — description: `For one person. Blends work and personal. Best for solo founders, freelancers, consultants.`
+- Option 2 label: `Team Second Brain` — description: `For a team or company. Departments, processes, stakeholders, one shared brain.`
 
 **CRITICAL**: You MUST pass both `label` AND `description` for each option in AskUserQuestion. The `description` field is what explains each mode to the user. Never leave `description` empty.
 
 Mode mapping:
-- Solopreneurs/Professionals → `os-mode: professional`
-- Business/Teams → `os-mode: business`
+- Personal Second Brain → `os-mode: professional`
+- Team Second Brain → `os-mode: business`
 
 Accept any clear signal: "solo", "professional", "freelancer", "business", "org", "team", etc.
 
-If the user skips or says "I don't know", use **Solopreneurs/Professionals** (professional mode).
+If the user skips or says "I don't know", use **Personal Second Brain** (professional mode).
 
 Store the selected mode. It will be written to `CLAUDE.md` frontmatter as `os-mode: professional | business`.
+
+From here on, call what you build by its mode's name: a **Personal Second Brain** in professional mode, a **Team Second Brain** in business mode. Use that name whenever you talk to the user about it, in the root `CLAUDE.md` heading and in the completion message. Never call it an OS.
 
 ---
 
@@ -103,7 +152,7 @@ If the Read tool can't open a `references/...` path directly (some harnesses mou
 
 ```bash
 # Find the references directory; cache the result for the rest of Phase A.
-find / -type d -path '*/setup/references' 2>/dev/null | head -1
+find / -type d -path '*/second-brain/references' 2>/dev/null | head -1
 ```
 
 Use that absolute path as the prefix for every reference read in Phase A and Phase B. Don't retry path resolution per-file — do it once and reuse.
@@ -121,7 +170,7 @@ mkdir -p Resources
 mkdir -p Skills
 ```
 
-**Solopreneurs/Professionals mode** adds:
+**Personal Second Brain mode** adds:
 
 ```bash
 mkdir -p Intelligence/meetings/team-standups
@@ -173,19 +222,19 @@ Read each reference file and write it to the corresponding local path. The refer
 
 | Mode | Reference File | Creates at Local Path |
 |---|---|---|
-| Solopreneurs/Professionals | `references/claude-md-template.md` | `./CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-template.md` | `./CLAUDE.md` |
 | Business | `references/claude-md-template-business.md` | `./CLAUDE.md` |
 
 **Per-folder routing indexes** (every major folder gets its own `CLAUDE.md` — matches production vault convention):
 
 | Mode | Reference File | Creates at Local Path |
 |---|---|---|
-| Solopreneurs/Professionals | `references/claude-md-context.md` | `./Context/CLAUDE.md` |
-| Solopreneurs/Professionals | `references/claude-md-projects.md` | `./Projects/CLAUDE.md` |
-| Solopreneurs/Professionals | `references/claude-md-daily.md` | `./Daily/CLAUDE.md` |
-| Solopreneurs/Professionals | `references/claude-md-intelligence.md` | `./Intelligence/CLAUDE.md` |
-| Solopreneurs/Professionals | `references/claude-md-resources.md` | `./Resources/CLAUDE.md` |
-| Solopreneurs/Professionals | `references/claude-md-skills.md` | `./Skills/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-context.md` | `./Context/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-projects.md` | `./Projects/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-daily.md` | `./Daily/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-intelligence.md` | `./Intelligence/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-resources.md` | `./Resources/CLAUDE.md` |
+| Personal Second Brain | `references/claude-md-skills.md` | `./Skills/CLAUDE.md` |
 | Business | `references/claude-md-context.md` | `./Context/CLAUDE.md` |
 | Business | `references/claude-md-projects.md` | `./Projects/CLAUDE.md` |
 | Business | `references/claude-md-daily.md` | `./Daily/CLAUDE.md` |
@@ -214,7 +263,7 @@ Then write placeholder files from references:
 - Read `references/skills-placeholder-newsletter-strategy.md` → write to `./Skills/newsletter-writer/strategy.md`
 - Read `references/skills-placeholder-newsletter-example.md` → write to `./Skills/newsletter-writer/references/example-edition.md`
 
-**Solopreneurs/Professionals mode:**
+**Personal Second Brain mode:**
 - Read `references/context-me.md` → write to `./Context/me.md`
 
 **Business mode:**
@@ -386,7 +435,7 @@ Both modes use the same category breakdown. Bullet inspiration prompts are used 
 
 ---
 
-### Solopreneurs/Professionals mode — 3 forms × 4 categories
+### Personal Second Brain mode — 3 forms × 4 categories
 
 **Form 1 — You & business** — one `mcp__visualize__show_widget` call. Title: `os_setup_form_1_you_business`. Contains Q1–Q4 as stacked `elicit-group` blocks.
 
@@ -482,7 +531,7 @@ Bullets:
 
 ---
 
-### Business/Teams mode — 3 forms × 4 categories
+### Team Second Brain mode — 3 forms × 4 categories
 
 Same question shape as solo mode. Three `AskUserQuestion` calls, four questions each.
 
@@ -660,7 +709,7 @@ Behavior depends on selected mode.
 
 For every file below, source data from BOTH the Q answers AND the Phase B+ corpus (uploaded files, fetched links, folder reads). The corpus typically contains the depth — Q answers are anchors.
 
-**Solopreneurs/Professionals mode** (Q1–Q12 = solo brain-dump categories):
+**Personal Second Brain mode** (Q1–Q12 = solo brain-dump categories):
 
 - **`Context/me.md`** — Always created. Fill from Q1 (name, role, location, peer-intro line, attributes, working style) + Q2 (origin / POV / wedge / enemy) + Q12 (drains, unclosed loops) + corpus. Read `references/context-me.md` as scaffold.
 - **`Context/business.md`** — Only if Q3 had content. Fill from Q3 (revenue lines: name, what it does, who it's for, stage, baseline, origin) + corpus (About page, business overview docs). Read `references/context-business.md` as scaffold.
@@ -786,6 +835,12 @@ Tell the user:
 - "Open this folder in Baalda to see it indexed — search, backlinks and the graph are live"
 - "You can add more context anytime — just tell me and I'll update the right files."
 - Suggest a next action based on what they told you
+
+Then tell them how to come back tomorrow in this same app: in the Claude desktop
+app, start a chat in Cowork or Code with this vault's folder (a Project with that
+folder saves picking it each time); in Codex or Cursor, open the vault's folder.
+Give two or three first prompts that fit their work, such as "What is on my
+plate today?" or "Save these meeting notes in the right place."
 
 ## Guidelines
 
