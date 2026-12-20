@@ -1,0 +1,25 @@
+{
+  "name": "baalda",
+  "displayName": "Baalda",
+  "description": "Turn a Baalda vault into an AI-run second brain, with Baalda's own connector: /setup builds and personalizes it, /optimizer audits it against 10 frameworks, /operator schedules an agent that keeps it current, /baalda-guide answers Baalda questions.",
+  "version": "2.2.0",
+  "author": {
+    "name": "naveedharri",
+    "url": "https://github.com/naveedharri"
+  },
+  "homepage": "https://baalda.com",
+  "repository": "https://github.com/naveedharri/baalda-skills",
+  "license": "MIT",
+  "keywords": [
+    "baalda",
+    "second-brain",
+    "vault",
+    "knowledge-management",
+    "markdown",
+    "mcp"
+  ],
+  "icon": "./assets/icon.png",
+  "supportUrl": "https://github.com/naveedharri/baalda-skills/issues",
+  "privacyPolicyUrl": "https://baalda.com/privacy",
+  "termsOfServiceUrl": "https://baalda.com/terms"
+}

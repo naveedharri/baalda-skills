@@ -1,0 +1,29 @@
+{
+  "name": "baalda-skills",
+  "owner": {
+    "name": "naveedharri"
+  },
+  "metadata": {
+    "description": "Skills and the Baalda connector for Claude, in one plugin.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "baalda",
+      "displayName": "Baalda",
+      "source": "./plugins/baalda",
+      "description": "Turn a Baalda vault into an AI-run second brain, with Baalda's own connector: /setup builds and personalizes it, /optimizer audits it against 10 frameworks, /operator schedules an agent that keeps it current, /baalda-guide answers Baalda questions.",
+      "version": "2.2.0",
+      "author": {
+        "name": "naveedharri",
+        "url": "https://github.com/naveedharri"
+      },
+      "keywords": [
+        "baalda",
+        "second-brain",
+        "vault",
+        "mcp"
+      ]
+    }
+  ]
+}
