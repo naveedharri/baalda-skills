@@ -382,7 +382,7 @@ After each form returns, for each category (N = 1..4 in this form):
 
 Merge everything into the corpus tagged by category. Then immediately fire the next form. No commentary or summarization between forms.
 
-Both modes use Oskar's category breakdown. Bullet inspiration prompts are Oskar's prompt blocks verbatim, plus the framing "brain-dump anything around any of these bullets."
+Both modes use the same category breakdown. Bullet inspiration prompts are used verbatim, plus the framing "brain-dump anything around any of these bullets."
 
 ---
 
@@ -792,7 +792,7 @@ Tell the user:
 - Phase 0 is one question — mode selection
 - Phase A is fully automated — no user input needed
 - Never touch `.context/`; never `mv`/`rm` an already-synced note (see **Baalda ground rules**)
-- Phase B is **12 categories** (Oskar's structure), batched into **3 forms** rendered via `mcp__visualize__show_widget` in Cowork, or as **3 plain-chat brain-dump prompts** in Claude Code. Each form has 4 stacked categories with title, bullet inspiration, and a single free-text textarea per category. It's a guided **brain dump**, not a Q&A box. The bullets are inspiration, not strict asks. Always recommend Whisper / dictation + pasting docs / links / file paths into the textarea
+- Phase B is **12 categories**, batched into **3 forms** rendered via `mcp__visualize__show_widget` in Cowork, or as **3 plain-chat brain-dump prompts** in Claude Code. Each form has 4 stacked categories with title, bullet inspiration, and a single free-text textarea per category. It's a guided **brain dump**, not a Q&A box. The bullets are inspiration, not strict asks. Always recommend Whisper / dictation + pasting docs / links / file paths into the textarea
 - No follow-ups, no drilling deeper between forms
 - Phase B+ is one final AskUserQuestion (or visualize widget) inviting any leftover files / links / folders — always ask, even if Forms 1–3 looked rich
 - Accept any format: typed brain dumps, Whisper transcripts, pasted docs, uploaded files, links (LinkedIn, websites, blog posts, Notion, Drive), local folder paths, or skips

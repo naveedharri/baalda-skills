@@ -54,7 +54,7 @@ For specifics, read that folder's `CLAUDE.md`.
 Vault docs sound like a teammate, not AI. Specific names, specific context, specific consequences. Never generic.
 
 - BAD: "The project is progressing well. Key milestones are being tracked."
-- GOOD: "Eval framework 70% done. Next checkpoint: judge integration. Blocked on [[Claude]] API access. [[Naveed]] debugging the pipeline edge case."
+- GOOD: "Eval framework 70% done. Next checkpoint: judge integration. Blocked on [[Claude]] API access. [[Kamil]] debugging the pipeline edge case."
 
 ## Baalda Syntax
 
