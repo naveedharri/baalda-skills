@@ -1,36 +1,58 @@
-# Baalda Skills
+<p align="center">
+  <img src="plugins/baalda/assets/icon.png" alt="Baalda" width="96" height="96">
+</p>
+
+<h1 align="center">Baalda Skills</h1>
+
+<p align="center">
+  Claude skills and the Baalda connector in one plugin: set up, audit and run your Baalda vault as a second brain.
+</p>
+
+<p align="center">
+  <a href="https://baalda.com">Website</a> ·
+  <a href="https://github.com/naveedharri/baalda">Baalda app</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="https://github.com/naveedharri/baalda-skills/issues">Issues</a>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Claude%20Code-plugin-8A63D2.svg" alt="Claude Code plugin">
+  <img src="https://img.shields.io/badge/MCP-Baalda%20connector-111111.svg" alt="Baalda MCP connector">
+</p>
+
+## What it is
 
 Turn a [Baalda](https://baalda.com) vault into a second brain that Claude helps run. Baalda is a team second-brain app: plain Markdown files on your disk, edited together in real time, and read and written by your AI like a teammate. This repo is a Claude plugin marketplace with one plugin, `baalda`. It connects Claude to your vault through the Baalda connector and gives it four skills for setting that vault up, auditing it, keeping it current, and answering questions about Baalda itself.
 
 ## Install
 
-In Claude Code:
+In Claude Code, add this marketplace and install the plugin:
 
 ```
 /plugin marketplace add naveedharri/baalda-skills
 /plugin install baalda@baalda-skills
 ```
 
-The first time a skill uses the connector, Claude asks you to sign in to Baalda and pick a vault.
+The first time a skill uses the connector, Claude asks you to sign in to Baalda and pick a vault. To update later, run `/plugin marketplace update baalda-skills`.
 
-## Layout
+## Quick start
 
-```
-.claude-plugin/marketplace.json   the marketplace (one plugin)
-plugins/baalda/
-  .claude-plugin/plugin.json      the plugin
-  .mcp.json                       the Baalda connector (https://api.baalda.com/api/mcp)
-  skills/                         setup, optimizer, operator, baalda-guide
-```
+1. Open your Baalda vault folder in Claude Code.
+2. Run `/baalda:setup` to build and personalize your second brain.
+3. Run `/baalda:optimizer` any time to check it and get fixes.
+4. Run `/baalda:operator` to schedule an agent that keeps it up to date.
+5. Ask anything about Baalda, or run `/baalda:baalda-guide`.
 
 ## Skills
 
 | Skill | Command | What it does |
 |-------|---------|--------------|
-| Setup | `/setup` | Builds the second-brain structure inside a Baalda vault (folders, system files, per-folder routing indexes, starter context), then interviews you so everything is personalized. Two modes: Solopreneurs/Professionals (default) or Business/Teams. |
-| Optimizer | `/optimizer` | Audits the vault against 10 frameworks: CLAUDE.md quality, wiki structure, compression, context rot, memory, progressive disclosure, hygiene, cross-file synthesis, architecture and discoverability, plus Claude 5 rule rewriting. Every finding comes with a concrete fix you can apply now or save to a plan. Saves one HTML report. |
-| Operator | `/operator` | Builds a personalized Operator prompt that keeps the vault current on a recurring cadence, then schedules it. It reads your `Context/` and `CLAUDE.md` first and only asks for what is missing: cadence, connectors, who gets escalation DMs, budgets and signature. |
-| Baalda Guide | `/baalda-guide` | Answers questions about Baalda in plain language: features, file formats, sync, offline use, sharing, permissions, version history, AI and MCP, pricing, platforms and self-hosting. |
+| Setup | `/baalda:setup` | Builds the second-brain structure inside a Baalda vault (folders, system files, per-folder routing indexes, starter context), then interviews you so everything is personalized. Two modes: Solopreneurs/Professionals (default) or Business/Teams. |
+| Optimizer | `/baalda:optimizer` | Audits the vault against 10 frameworks: CLAUDE.md quality, wiki structure, compression, context rot, memory, progressive disclosure, hygiene, cross-file synthesis, architecture and discoverability, plus Claude 5 rule rewriting. Every finding comes with a concrete fix you can apply now or save to a plan. Saves one HTML report. |
+| Operator | `/baalda:operator` | Builds a personalized Operator prompt that keeps the vault current on a recurring cadence, then schedules it. It reads your `Context/` and `CLAUDE.md` first and only asks for what is missing: cadence, connectors, who gets escalation DMs, budgets and signature. |
+| Baalda Guide | `/baalda:baalda-guide` | Answers questions about Baalda in plain language: features, file formats, sync, offline use, sharing, permissions, version history, AI and MCP, pricing, platforms and self-hosting. |
 
 Setup, Optimizer and Operator run only when you call them by their command. Baalda Guide also starts by itself when you ask a question about Baalda.
 
@@ -59,6 +81,16 @@ What the skills read, write and fetch:
 - A Baalda vault (desktop app or a synced vault). Get Baalda at [baalda.com](https://baalda.com).
 - A Baalda account to sign in to the included Baalda connector, which lets the skills move and rename notes safely. If you self-host Baalda, add your own server's MCP endpoint (`<your-server>/api/mcp`) instead.
 - Optional for Operator: the connectors you want it to use.
+
+## Repository layout
+
+```
+.claude-plugin/marketplace.json   the marketplace (one plugin)
+plugins/baalda/
+  .claude-plugin/plugin.json      the plugin
+  .mcp.json                       the Baalda connector (https://api.baalda.com/api/mcp)
+  skills/                         setup, optimizer, operator, baalda-guide
+```
 
 ## Support
 
